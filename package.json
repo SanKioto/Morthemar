@@ -1,0 +1,38 @@
+{
+  "name": "morthemar-bot",
+  "version": "1.0.0",
+  "description": "Bot IMVU que usa Puppeteer y Ollama para Morthemar",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.13.2",
+    "chokidar": "^3.6.0",
+    "docx": "^9.5.1",
+    "docx-preview": "^0.3.6",
+    "dotenv": "^16.6.1",
+    "extract-file-icon": "^0.3.2",
+    "glob": "^11.0.3",
+    "mammoth": "^1.9.1",
+    "node-window-manager": "^2.2.4",
+    "path": "^0.12.7",
+    "puppeteer": "^22.15.0",
+    "stack": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SanKioto/SanKiotoBotAi.git"
+  },
+  "author": "SanKioto",
+  "license": "MIT",
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/SanKioto/SanKiotoBotAi/issues"
+  },
+  "homepage": "https://github.com/SanKioto/SanKiotoBotAi#readme"
+}
