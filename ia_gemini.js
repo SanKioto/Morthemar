@@ -4,7 +4,9 @@ const https = require('https');
 
 async function generarRespuestaIA(prompt) {
   return new Promise((resolve) => {
-    const apiKey = process.env.GEMINI_API_KEY;
+    // CONFIGURACIÓN MANUAL DE API KEY (No lee del .env)
+    const apiKey = "AQUI PONEMOS EL API KEY"; 
+
     // Mantenemos la URL que tu cuenta reconoció
     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
 
