@@ -76,7 +76,7 @@ dotenv.config();
 const { IMVU_EMAIL, IMVU_PASSWORD, OLLAMA_URL, OLLAMA_MODEL } = process.env;
 
 // AJUSTE PARA CLOUD SHELL (LINUX)
-const BRAVE_PATH = '/usr/bin/google-chrome'; 
+const BRAVE_PATH = null; 
 
 const PERSONAJES_PATH = './personajes.json';
 const usuariosEspeciales = {
@@ -433,14 +433,14 @@ async function iniciarBot() {
   await asegurarCarpetaHistorial();
   await cargarConfiguracion();
 console.log("🕯️ Iniciando Morthemar en el Inframundo (Cloud)..."); 
-    const browser = await puppeteer.launch({
-        headless: "new", // Modo invisible para servidor
-        executablePath: BRAVE_PATH,
+const browser = await puppeteer.launch({
+        headless: "new", 
+        executablePath: BRAVE_PATH || undefined, // <--- CAMBIA ESTA LÍNEA EXACTAMENTE ASÍ
         defaultViewport: null,
         args: [
             '--no-sandbox',
             '--disable-setuid-sandbox',
-            '--disable-dev-shm-usage', // Vital para evitar crashes en Linux
+            '--disable-dev-shm-usage',
             '--disable-blink-features=AutomationControlled',
             '--incognito',
             '--disable-extensions'
@@ -664,3 +664,4 @@ watcher.on('change', (filePath) => {
   console.log(`🔄 Cambio detectado en: ${filePath}. Reiniciando Morthemar...`);
   process.exit(0);
 });
+
