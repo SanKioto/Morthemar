@@ -74,7 +74,9 @@ function respuestaTienePalabrasProhibidas(texto) {
 
 dotenv.config();
 const { IMVU_EMAIL, IMVU_PASSWORD, OLLAMA_URL, OLLAMA_MODEL } = process.env;
-const BRAVE_PATH = 'C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe';
+
+// AJUSTE PARA CLOUD SHELL (LINUX)
+const BRAVE_PATH = '/usr/bin/google-chrome'; 
 
 const PERSONAJES_PATH = './personajes.json';
 const usuariosEspeciales = {
@@ -86,7 +88,6 @@ const usuariosEspeciales = {
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
 function maximizarVentanaEdge() { // Puedes renombrarla a maximizarVentanaBrave
-  if (HEADLESS_MODE) return;
   if (!windowManager) return;
   const braveWindow = windowManager.getWindows().find(w =>
     w.getTitle().includes('IMVU') || w.getTitle().includes('Brave')
@@ -431,17 +432,18 @@ function dividirTextoPorPalabras(texto, maxPalabras) {
 async function iniciarBot() {
   await asegurarCarpetaHistorial();
   await cargarConfiguracion();
-console.log("🕯️ Iniciando navegador Brave..."); // Cambiado de Edge a Brave
+console.log("🕯️ Iniciando Morthemar en el Inframundo (Cloud)..."); 
     const browser = await puppeteer.launch({
-        headless: true, // Visible
+        headless: "new", // Modo invisible para servidor
         executablePath: BRAVE_PATH,
         defaultViewport: null,
         args: [
             '--no-sandbox',
             '--disable-setuid-sandbox',
-            '--disable-blink-features=AutomationControlled', // Ayuda a que Brave no se sienta "lento" por ser detectado como bot
-            '--incognito', // Evita conflictos con sesiones previas
-            '--disable-extensions' // Brave carga varias extensiones internas que pueden pesar
+            '--disable-dev-shm-usage', // Vital para evitar crashes en Linux
+            '--disable-blink-features=AutomationControlled',
+            '--incognito',
+            '--disable-extensions'
         ]
     });
 
@@ -641,7 +643,7 @@ function programarReinicioEspecifico(horaDestino, minutoDestino) {
 }
 
 // Ejecutamos la función (3 = Hora, 0 = Minutos)
-programarReinicioEspecifico(2, 0);
+programarReinicioEspecifico(3, 0); // Ajustado a las 3:00 AM igual que Scarlett
 
 iniciarBot();
 
