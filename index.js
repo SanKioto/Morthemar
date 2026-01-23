@@ -434,18 +434,16 @@ async function iniciarBot() {
   await cargarConfiguracion();
 console.log("🕯️ Iniciando Morthemar en el Inframundo (Cloud)..."); 
 const browser = await puppeteer.launch({
-        headless: "new", 
-        executablePath: BRAVE_PATH || undefined, // <--- CAMBIA ESTA LÍNEA EXACTAMENTE ASÍ
-        defaultViewport: null,
-        args: [
-            '--no-sandbox',
-            '--disable-setuid-sandbox',
-            '--disable-dev-shm-usage',
-            '--disable-blink-features=AutomationControlled',
-            '--incognito',
-            '--disable-extensions'
-        ]
-    });
+    headless: "new",
+    args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage', // ESTO ES VITAL EN LINUX
+        '--disable-gpu',
+        '--no-zygote',
+        '--single-process' // Reduce el uso de RAM al mínimo
+    ]
+});
 
   // 1. Obtenemos todas las páginas abiertas (que será solo la inicial en blanco)
 const pages = await browser.pages();
@@ -664,4 +662,5 @@ watcher.on('change', (filePath) => {
   console.log(`🔄 Cambio detectado en: ${filePath}. Reiniciando Morthemar...`);
   process.exit(0);
 });
+
 
